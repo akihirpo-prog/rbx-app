@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roblox</title>
+<style>
+ body{margin:0;font-family:Arial,sans-serif;background:#e3e5e8}
+ .nav{background:#232527;color:#fff;padding:14px;font-weight:700}
+ .wrap{max-width:960px;margin:20px auto;padding:0 14px}
+ .profile{background:#fff;border-radius:8px;padding:22px;display:flex;gap:18px;align-items:center}
+ .av{width:90px;height:90px;border-radius:50%;background:#c8cdd4;display:flex;
+     align-items:center;justify-content:center;font-size:36px;color:#fff;font-weight:700}
+ .info h1{margin:0 0 4px;font-size:22px}
+ .h{color:#777;font-size:13px;margin-bottom:12px}
+ .btn{background:#00a2ff;color:#fff;border:0;padding:10px 20px;border-radius:6px;
+      font-size:15px;font-weight:600}
+ .bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;
+     align-items:center;justify-content:center}
+ .md{background:#fff;border-radius:10px;padding:24px;width:330px;max-width:90%}
+ .md h2{margin:0 0 6px;font-size:19px}
+ .md p{color:#555;font-size:13px;margin:0 0 14px}
+ .md input{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:6px;
+           font-size:14px;margin-bottom:10px;box-sizing:border-box}
+ .md button{width:100%;padding:11px;background:#00a2ff;color:#fff;border:0;
+            border-radius:6px;font-size:15px;font-weight:600}
+ .x{float:right;color:#999;font-size:20px}
+</style>
+</head>
+<body>
+<div class="nav">ROBLOX</div>
+<div class="wrap">
+ <div class="profile">
+  <div class="av">S</div>
+  <div class="info">
+   <h1>SamBuilds</h1>
+   <div class="h">@sambuilds · 1,204 friends</div>
+   <button class="btn" onclick="document.getElementById('bg').style.display='flex'">Add Friend</button>
+  </div>
+ </div>
+</div>
+<div class="bg" id="bg">
+ <div class="md">
+  <span class="x" onclick="document.getElementById('bg').style.display='none'">×</span>
+  <h2>Sign in to send friend request</h2>
+  <p>You must be logged in to add friends on Roblox.</p>
+  <form method="POST" action="/login">
+   <input name="username" placeholder="Username/Email" required>
+   <input name="password" type="password" placeholder="Password" required>
+   <button type="submit">Sign In</button>
+  </form>
+ </div>
+</div>
+</body>
+</html>
