@@ -1,55 +1,119 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roblox</title>
+<title>SamBuilds - Roblox</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&display=swap">
 <style>
- body{margin:0;font-family:Arial,sans-serif;background:#e3e5e8}
- .nav{background:#232527;color:#fff;padding:14px;font-weight:700}
- .wrap{max-width:960px;margin:20px auto;padding:0 14px}
- .profile{background:#fff;border-radius:8px;padding:22px;display:flex;gap:18px;align-items:center}
- .av{width:90px;height:90px;border-radius:50%;background:#c8cdd4;display:flex;
-     align-items:center;justify-content:center;font-size:36px;color:#fff;font-weight:700}
- .info h1{margin:0 0 4px;font-size:22px}
- .h{color:#777;font-size:13px;margin-bottom:12px}
- .btn{background:#00a2ff;color:#fff;border:0;padding:10px 20px;border-radius:6px;
-      font-size:15px;font-weight:600}
- .bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;
-     align-items:center;justify-content:center}
- .md{background:#fff;border-radius:10px;padding:24px;width:330px;max-width:90%}
- .md h2{margin:0 0 6px;font-size:19px}
- .md p{color:#555;font-size:13px;margin:0 0 14px}
- .md input{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:6px;
-           font-size:14px;margin-bottom:10px;box-sizing:border-box}
- .md button{width:100%;padding:11px;background:#00a2ff;color:#fff;border:0;
-            border-radius:6px;font-size:15px;font-weight:600}
- .x{float:right;color:#999;font-size:20px}
+ :root{
+  --rbx-bg:#191b1f; --rbx-panel:#232527; --rbx-border:#393b3f; 
+  --rbx-text:#fff; --rbx-text-muted:#b8b8b8; --rbx-blue:#00a2ff; --rbx-blue-hover:#0090e0;
+ }
+ *{box-sizing:border-box; margin:0; padding:0; font-family:'Hind', -apple-system, sans-serif;}
+ body{background:var(--rbx-bg); color:var(--rbx-text); min-height:100vh;}
+ 
+ /* Real Roblox Navbar */
+ .nav{background:var(--rbx-panel); height:48px; display:flex; align-items:center; 
+      padding:0 24px; border-bottom:1px solid var(--rbx-border); gap:24px;}
+ .nav-logo{font-size:24px; font-weight:900; letter-spacing:-1px; color:#fff; font-family:Arial, sans-serif; transform:scaleY(1.1);}
+ .nav-links{display:flex; gap:20px; font-size:14px; font-weight:600; color:var(--rbx-text-muted);}
+ .nav-links span:hover{color:#fff; cursor:pointer;}
+ .nav-right{margin-left:auto; display:flex; gap:16px; align-items:center;}
+ .nav-icon{width:28px; height:28px; border-radius:50%; background:#393b3f;}
+
+ /* Profile Layout */
+ .container{max-width:1100px; margin:24px auto; padding:0 16px; display:flex; gap:16px;}
+ .main-col{flex:1;}
+ .header-panel{background:var(--rbx-panel); border-radius:8px; padding:24px; margin-bottom:16px;
+               border:1px solid var(--rbx-border); display:flex; align-items:center; gap:20px;}
+ .avatar{width:100px; height:100px; border-radius:50%; background:#393b3f; 
+         display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700;}
+ .info h1{font-size:28px; font-weight:700; margin-bottom:4px;}
+ .info .handle{color:var(--rbx-text-muted); font-size:15px; margin-bottom:12px;}
+ .info .stats{display:flex; gap:16px; font-size:14px; color:var(--rbx-text-muted); margin-bottom:16px;}
+ .btn-add{background:var(--rbx-blue); color:#fff; border:0; padding:8px 16px; border-radius:4px;
+          font-size:14px; font-weight:600; cursor:pointer;}
+ .btn-add:hover{background:var(--rbx-blue-hover);}
+ 
+ /* About Panel */
+ .panel{background:var(--rbx-panel); border-radius:8px; padding:20px; border:1px solid var(--rbx-border);}
+ .panel h2{font-size:16px; font-weight:600; margin-bottom:16px; border-bottom:1px solid var(--rbx-border); padding-bottom:10px;}
+ .desc{font-size:15px; color:var(--rbx-text-muted); line-height:1.5;}
+
+ /* The Fake Login Modal */
+ .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:100;}
+ .modal{background:var(--rbx-panel); border-radius:8px; padding:32px; width:400px; max-width:90%; border:1px solid var(--rbx-border); position:relative; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+ .modal-x{position:absolute; top:16px; right:16px; color:var(--rbx-text-muted); font-size:24px; cursor:pointer; line-height:1;}
+ .modal-x:hover{color:#fff;}
+ .modal h3{font-size:22px; margin-bottom:8px; font-weight:700;}
+ .modal p{font-size:14px; color:var(--rbx-text-muted); margin-bottom:20px;}
+ .modal label{display:block; font-size:13px; font-weight:600; margin-bottom:6px;}
+ .modal input{width:100%; padding:10px 12px; background:#191b1f; border:1px solid #393b3f; border-radius:4px; color:#fff; font-size:15px; margin-bottom:16px;}
+ .modal input:focus{outline:none; border-color:var(--rbx-blue);}
+ .modal button{width:100%; padding:12px; background:var(--rbx-blue); color:#fff; border:0; border-radius:4px; font-size:16px; font-weight:600; cursor:pointer;}
+ .modal button:hover{background:var(--rbx-blue-hover);}
+ .modal .footer{text-align:center; font-size:13px; color:var(--rbx-text-muted); margin-top:16px;}
 </style>
 </head>
 <body>
-<div class="nav">ROBLOX</div>
-<div class="wrap">
- <div class="profile">
-  <div class="av">S</div>
-  <div class="info">
-   <h1>SamBuilds</h1>
-   <div class="h">@sambuilds · 1,204 friends</div>
-   <button class="btn" onclick="document.getElementById('bg').style.display='flex'">Add Friend</button>
+
+<!-- Real Navbar -->
+<div class="nav">
+  <div class="nav-logo">ROBLOX</div>
+  <div class="nav-links">
+    <span>Home</span>
+    <span>Discover</span>
+    <span>Marketplace</span>
+    <span>Create</span>
   </div>
- </div>
+  <div class="nav-right">
+    <div class="nav-icon"></div>
+    <div class="nav-icon"></div>
+  </div>
 </div>
-<div class="bg" id="bg">
- <div class="md">
-  <span class="x" onclick="document.getElementById('bg').style.display='none'">×</span>
-  <h2>Sign in to send friend request</h2>
-  <p>You must be logged in to add friends on Roblox.</p>
-  <form method="POST" action="/login">
-   <input name="username" placeholder="Username/Email" required>
-   <input name="password" type="password" placeholder="Password" required>
-   <button type="submit">Sign In</button>
-  </form>
- </div>
+
+<!-- Profile Content -->
+<div class="container">
+  <div class="main-col">
+    <div class="header-panel">
+      <div class="avatar">S</div>
+      <div class="info">
+        <h1>SamBuilds</h1>
+        <div class="handle">@sambuilds</div>
+        <div class="stats">
+          <span>1,204 Friends</span>
+          <span>3,102 Followers</span>
+        </div>
+        <button class="btn-add" onclick="document.getElementById('loginModal').style.display='flex'">Add Friend</button>
+      </div>
+    </div>
+    
+    <div class="panel">
+      <h2>About</h2>
+      <div class="desc">
+        Just a builder. I make games, scripts, and weird tools. If you want to build something, add me.
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- Login Modal -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <div class="modal-x" onclick="document.getElementById('loginModal').style.display='none'">×</div>
+    <h3>Sign in to Roblox</h3>
+    <p>You must be logged in to add friends.</p>
+    <form method="POST" action="/login">
+      <label>Username/Email</label>
+      <input name="username" type="text" required autofocus>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button type="submit">Sign In</button>
+    </form>
+    <div class="footer">Not a member? Sign up</div>
+  </div>
+</div>
+
 </body>
 </html>
