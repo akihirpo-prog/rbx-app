@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruku - Roblox</title>
-    <!-- Real Roblox Font -->
     <link href="https://cdn.foundation.roblox.com/current/fonts/builder-sans/BuilderSans-Regular.woff2" rel="preload" as="font" crossorigin>
     <style>
         @font-face {
@@ -30,30 +29,35 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Builder Sans', -apple-system, sans-serif; }
         
-        body { background: #f2f4f7; color: #1a1a1a; min-height: 100vh; padding-bottom: 70px; }
+        body { background: #f2f4f7; color: #1a1a1a; min-height: 100vh; padding-bottom: 80px; }
 
         /* Navbar */
         .navbar { background: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 10; display: flex; flex-direction: column; gap: 12px; }
         .nav-top { display: flex; justify-content: space-between; align-items: center; }
         .nav-left, .nav-right { display: flex; align-items: center; gap: 16px; }
-        .menu-icon { display: flex; flex-direction: column; gap: 4px; width: 20px; }
+        .menu-icon { display: flex; flex-direction: column; gap: 5px; width: 22px; cursor: pointer; }
         .menu-icon div { height: 2px; background: #555; border-radius: 2px; }
-        .logo-box { width: 28px; height: 28px; background: #232527; transform: rotate(15deg); border-radius: 4px; display: flex; align-items: center; justify-content: center;}
-        .logo-box::after { content: ''; width: 12px; height: 12px; background: #fff; border-radius: 2px; }
-        .nav-icon { width: 24px; height: 24px; fill: #555; }
+        
+        /* Exact Roblox SVG Logo */
+        .logo-svg { width: 32px; height: 32px; fill: #191b1f; cursor: pointer; }
+        
+        .nav-icon { width: 24px; height: 24px; fill: #555; cursor: pointer; }
+        .nav-avatar { width: 32px; height: 32px; border-radius: 50%; background: #e6e8eb; object-fit: cover; object-position: top; border: 1px solid #e5e7eb; cursor: pointer; }
+        
         .nav-links { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; color: #1a1a1a; padding-bottom: 4px; }
+        .nav-links span { cursor: pointer; }
 
         /* Profile Card */
         .profile-container { background: #fff; margin-bottom: 12px; }
         
         /* Big Avatar Area */
-        .avatar-showcase { position: relative; background: #d1d5db; height: 340px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+        .avatar-showcase { position: relative; background: #d1d5db; height: 360px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
         .avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-        .btn-3d { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.9); padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; color: #1a1a1a; border: 0; }
+        .btn-3d { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.9); padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; color: #1a1a1a; border: 0; cursor: pointer; }
 
         /* Profile Info */
         .profile-details { padding: 0 16px 16px 16px; position: relative; border-bottom: 1px solid #e5e7eb; }
-        .avatar-circle-wrap { position: relative; width: 110px; height: 110px; margin-top: -40px; margin-bottom: 12px; }
+        .avatar-circle-wrap { position: relative; width: 110px; height: 110px; margin-top: -50px; margin-bottom: 12px; }
         .avatar-circle { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff; background: #e6e8eb; overflow: hidden; }
         .avatar-circle img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
         .online-dot { position: absolute; bottom: 6px; right: 6px; width: 18px; height: 18px; background: #3b82f6; border: 3px solid #fff; border-radius: 50%; }
@@ -63,7 +67,7 @@
 
         /* Stats Pills */
         .stats { display: flex; gap: 8px; margin-bottom: 20px; }
-        .pill { background: #e6e8eb; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #1a1a1a; white-space: nowrap; }
+        .pill { background: #e6e8eb; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #1a1a1a; white-space: nowrap; cursor: pointer; }
         .pill span { font-weight: 400; color: #6b7280; margin-left: 4px; }
 
         .bio { font-size: 15px; line-height: 1.4; color: #1a1a1a; margin-bottom: 4px; }
@@ -72,21 +76,22 @@
         /* Action Buttons */
         .actions { display: flex; gap: 8px; padding: 16px; background: #fff; }
         .btn-action { flex: 1; padding: 14px; background: #e6e8eb; border: 0; border-radius: 8px; font-size: 15px; font-weight: 600; color: #1a1a1a; cursor: pointer; }
-        .btn-more { width: 50px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; padding-bottom: 8px; letter-spacing: 2px; }
+        .btn-more { width: 50px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; padding-bottom: 8px; letter-spacing: 2px; cursor: pointer;}
 
         /* Bottom Banner */
-        .bottom-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; display: flex; align-items: center; gap: 12px; z-index: 20; }
-        .banner-close { font-size: 24px; color: #6b7280; cursor: pointer; }
-        .banner-icon { width: 40px; height: 40px; background: #232527; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-        .banner-icon div { width: 20px; height: 20px; background: #fff; border-radius: 4px; }
+        .bottom-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; padding: 12px 16px; display: flex; align-items: center; gap: 12px; z-index: 20; transition: transform 0.2s ease-in-out; }
+        .bottom-banner.hidden { transform: translateY(100%); }
+        .banner-close { font-size: 28px; color: #6b7280; cursor: pointer; padding-right: 8px; line-height: 1; }
+        .banner-icon { width: 44px; height: 44px; background: #191b1f; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .banner-icon svg { width: 24px; height: 24px; fill: #fff; }
         .banner-text { flex: 1; font-size: 13px; line-height: 1.3; }
-        .banner-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
-        .banner-btn { background: #3b82f6; color: #fff; border: 0; padding: 8px 20px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+        .banner-text strong { display: block; font-size: 15px; margin-bottom: 2px; }
+        .banner-btn { background: #3b82f6; color: #fff; border: 0; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
 
         /* Login Modal */
         .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 100; }
         .modal { background: #232527; color: #fff; border-radius: 12px; padding: 32px 24px; width: 360px; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,.5); position: relative; font-family: 'Builder Sans', sans-serif; }
-        .modal-x { position: absolute; top: 16px; right: 16px; color: #b8b8b8; font-size: 24px; cursor: pointer; }
+        .modal-x { position: absolute; top: 16px; right: 16px; color: #b8b8b8; font-size: 24px; cursor: pointer; line-height: 1; }
         .modal h3 { font-size: 22px; margin-bottom: 8px; font-weight: 700; text-align: center; }
         .modal p { font-size: 14px; color: #b8b8b8; margin-bottom: 24px; text-align: center; }
         .modal label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
@@ -102,14 +107,16 @@
         <div class="nav-top">
             <div class="nav-left">
                 <div class="menu-icon"><div></div><div></div><div></div></div>
-                <div class="logo-box"></div>
+                <!-- The real Roblox Logo SVG -->
+                <svg class="logo-svg" viewBox="0 0 100 100">
+                    <path d="M17.3,0L0,82.7L82.7,100l17.3-82.7L17.3,0z M62.5,62.5l-25-6.3l6.3-25l25,6.3L62.5,62.5z"/>
+                </svg>
             </div>
             <div class="nav-right">
-                <!-- Avatar top right -->
-                <img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-03A0DDAD2EF1DC6A59E90FB694A6F584-Png/150/150/AvatarHeadshot/Png/noFilter" style="width:28px;height:28px;border-radius:50%;background:#ccc;">
-                <!-- Search Icon -->
+                <img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-03A0DDAD2EF1DC6A59E90FB694A6F584-Png/150/150/AvatarHeadshot/Png/noFilter" class="nav-avatar" alt="Ruku">
+                <!-- Search -->
                 <svg class="nav-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <!-- Gear Icon -->
+                <!-- Gear -->
                 <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
             </div>
         </div>
@@ -124,7 +131,6 @@
     <!-- Profile Card -->
     <div class="profile-container">
         <div class="avatar-showcase">
-            <!-- Real avatar from your screenshot -->
             <img src="https://tr.rbxcdn.com/30DAY-Avatar-03A0DDAD2EF1DC6A59E90FB694A6F584-Png/352/352/Avatar/Png/noFilter" class="avatar-img" alt="Ruku">
             <button class="btn-3d">3D</button>
         </div>
@@ -152,17 +158,18 @@
         </div>
 
         <div class="actions">
-            <!-- The trap: Edit profile opens the login modal -->
             <button class="btn-action" onclick="document.getElementById('loginModal').style.display='flex'">Edit profile</button>
             <button class="btn-action" onclick="document.getElementById('loginModal').style.display='flex'">Edit avatar</button>
             <button class="btn-action btn-more">...</button>
         </div>
     </div>
 
-    <!-- Fake Bottom Banner -->
-    <div class="bottom-banner">
-        <div class="banner-close">×</div>
-        <div class="banner-icon"><div></div></div>
+    <!-- Fake Bottom Banner with working Close button -->
+    <div class="bottom-banner" id="appBanner">
+        <div class="banner-close" onclick="document.getElementById('appBanner').classList.add('hidden')">×</div>
+        <div class="banner-icon">
+            <svg viewBox="0 0 100 100"><path d="M17.3,0L0,82.7L82.7,100l17.3-82.7L17.3,0z M62.5,62.5l-25-6.3l6.3-25l25,6.3L62.5,62.5z"/></svg>
+        </div>
         <div class="banner-text">
             <strong>Explore Roblox in our Android app!</strong>
             Millions of experiences by people like you.
